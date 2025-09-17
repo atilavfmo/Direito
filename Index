@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direito das Famílias: Guia Interativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .section-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease-in-out;
+        }
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .table-header-custom {
+            background-color: #1e3a8a; /* Azul escuro */
+            color: white;
+        }
+        .table-header-impedimento {
+            background-color: #991b1b; /* Vermelho escuro */
+            color: white;
+        }
+         .table-header-suspensiva {
+            background-color: #9a3412; /* Laranja escuro */
+            color: white;
+        }
+        .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+        .highlight {
+            background-color: #fef9c3; /* Amarelo claro para grifar */
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+        }
+        .concurseiro-note {
+            background-color: #e0f2fe; /* Azul claro */
+            border-left: 4px solid #0ea5e9; /* Azul mais forte */
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0.25rem;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        .concurseiro-note::before {
+            content: '🎯 Ponto de Atenção:';
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.25rem;
+            color: #0369a1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Cabeçalho -->
+    <header class="bg-blue-900 text-white p-6 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-bold">Direito das Famílias: Um Guia Interativo</h1>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#familias" class="hover:text-blue-200 transition">Configurações</a>
+                <a href="#principios" class="hover:text-blue-200 transition">Princípios</a>
+                <a href="#casamento" class="hover:text-blue-200 transition">Casamento</a>
+                <a href="#lei" class="hover:text-blue-200 transition">A Letra da Lei</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- Seção 1: Múltiplas Configurações Familiares -->
+        <section id="familias" class="section-card">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4">1. As Múltiplas Configurações Familiares</h2>
+            <p class="mb-6 text-lg text-gray-600">
+                A Constituição Federal reconhece um rol exemplificativo de modelos familiares, mas o Direito contemporâneo, atento à realidade social, abrange uma diversidade muito maior de arranjos. Vamos conhecer os principais:
+            </p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr>
+                            <th class="p-4 table-header-custom rounded-tl-lg">Tipo de Família</th>
+                            <th class="p-4 table-header-custom">Característica Principal</th>
+                            <th class="p-4 table-header-custom rounded-tr-lg">Fundamento Legal/Doutrinário</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b bg-gray-50">
+                            <td class="p-4 font-semibold">Família Matrimonial</td>
+                            <td class="p-4">Formada pelos laços formais do casamento.</td>
+                            <td class="p-4 font-mono">Art. 226, §1º, CF/88.</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-4 font-semibold">Família Informal</td>
+                            <td class="p-4">Formada pela união de fato, a união estável.</td>
+                            <td class="p-4 font-mono">Art. 226, §3º, CF/88.</td>
+                        </tr>
+                        <tr class="border-b bg-gray-50">
+                            <td class="p-4 font-semibold">Família Monoparental</td>
+                            <td class="p-4">Comunidade formada por qualquer dos pais e seus descendentes.</td>
+                            <td class="p-4 font-mono">Art. 226, §4º, CF/88.</td>
+                        </tr>
+                         <tr class="border-b">
+                            <td class="p-4 font-semibold">Família Natural</td>
+                            <td class="p-4">Comunidade formada pelos pais (ou um deles) e seus descendentes, na perspectiva biológica.</td>
+                            <td class="p-4 font-mono">Art. 25 do ECA.</td>
+                        </tr>
+                        <tr class="border-b bg-gray-50">
+                            <td class="p-4 font-semibold">Família Extensa</td>
+                            <td class="p-4">Inclui parentes próximos com quem a criança convive e mantém laços de afeto.</td>
+                            <td class="p-4 font-mono">Art. 25, p. único, do ECA.</td>
+                        </tr>
+                         <tr class="border-b">
+                            <td class="p-4 font-semibold">Família Homoafetiva</td>
+                            <td class="p-4">Relações entre pessoas do mesmo gênero, reconhecidas como entidade familiar.</td>
+                            <td class="p-4 font-mono">ADI 4.277 e ADPF 132.</td>
+                        </tr>
+                        <tr class="border-b bg-gray-50">
+                            <td class="p-4 font-semibold">Família Plurilateral</td>
+                            <td class="p-4">Recomposta por recasamentos, englobando filhos de relações anteriores.</td>
+                            <td class="p-4 font-mono">Construção doutrinária.</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-4 font-semibold">Famílias Paralelas/Simultâneas</td>
+                            <td class="p-4">Duas ou mais famílias que possuem um membro em comum, mas não se conectam entre si.</td>
+                            <td class="p-4 font-mono">Em debate nos tribunais.</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="p-4 font-semibold rounded-bl-lg">Famílias Poliafetivas</td>
+                            <td class="p-4">Arranjo com mais de duas pessoas que se relacionam afetivamente, como um "trisal".</td>
+                            <td class="p-4 font-mono rounded-br-lg">Em debate nos tribunais.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seção 2: Princípios Norteadores -->
+        <section id="principios" class="section-card">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4">2. Os Princípios Norteadores do Direito das Famílias</h2>
+            <p class="mb-6 text-lg text-gray-600">O Direito de Família moderno é guiado por princípios que colocam a dignidade da pessoa humana como seu pilar central. Conheça os mais importantes:</p>
+            <div class="space-y-4">
+                <!-- Princípio -->
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <div class="flex items-center">
+                        <svg class="icon text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h3 class="text-xl font-semibold text-blue-900">Dignidade da Pessoa Humana</h3>
+                    </div>
+                    <p class="mt-2 text-gray-700">O "superprincípio" que rege todo o ordenamento jurídico, manifestado na equiparação de direitos e no reconhecimento do abandono afetivo como ato ilícito.</p>
+                </div>
+                <!-- Princípio -->
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                     <div class="flex items-center">
+                        <svg class="icon text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <h3 class="text-xl font-semibold text-green-900">Solidariedade</h3>
+                    </div>
+                    <p class="mt-2 text-gray-700">Exige um cuidado recíproco entre os membros da família. Sua expressão máxima é a obrigação de prestar alimentos.</p>
+                </div>
+                <!-- Princípio -->
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                     <div class="flex items-center">
+                        <svg class="icon text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"></path></svg>
+                        <h3 class="text-xl font-semibold text-yellow-900">Igualdade</h3>
+                    </div>
+                    <p class="mt-2 text-gray-700">Proíbe qualquer tipo de discriminação, seja entre cônjuges e companheiros, seja entre os filhos, independentemente de sua origem.</p>
+                </div>
+                <!-- Outros princípios -->
+                <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-4">
+                    <h3 class="text-xl font-semibold text-indigo-900">Liberdade (Não Intervenção)</h3>
+                    <p class="mt-2 text-gray-700">As pessoas podem organizar suas relações familiares como lhes for mais conveniente, com mínima intervenção do Estado.</p>
+                </div>
+                <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                    <h3 class="text-xl font-semibold text-purple-900">Pluralidade</h3>
+                    <p class="mt-2 text-gray-700">O Direito deve reconhecer e proteger as diversas formas de arranjos familiares, sem impor um modelo único.</p>
+                </div>
+                 <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <h3 class="text-xl font-semibold text-red-900">Responsabilidade</h3>
+                    <p class="mt-2 text-gray-700">A liberdade e a pluralidade vêm acompanhadas do dever de cuidado e responsabilidade mútua.</p>
+                </div>
+                <div class="bg-pink-50 border border-pink-200 rounded-lg p-4">
+                    <h3 class="text-xl font-semibold text-pink-900">Afetividade</h3>
+                    <p class="mt-2 text-gray-700">Apontado pela doutrina como o principal fundamento das relações familiares contemporâneas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 3: O Casamento -->
+        <section id="casamento" class="section-card">
+            <h2 class="text-3xl font-bold text-blue-800 mb-2">3. O Casamento: Um Contrato Especial</h2>
+             <p class="mb-6 text-lg text-gray-600">
+                Juridicamente, o casamento é um negócio jurídico bilateral, solene e complexo, que exige a livre manifestação de vontade para se concretizar.
+            </p>
+
+            <!-- Subseção 3.1: Capacidade -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-3 border-l-4 border-blue-500 pl-3">3.1. Capacidade para o Casamento</h3>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li><strong class="text-blue-700">Idade Mínima:</strong> 16 anos completos.</li>
+                    <li><strong class="text-red-700">Abaixo de 16 anos:</strong> Em nenhuma hipótese é permitido.</li>
+                    <li><strong class="text-yellow-700">Entre 16 e 18 anos:</strong> Permitido, mas exige autorização de ambos os pais.</li>
+                </ul>
+                <div class="mt-4 bg-blue-50 p-4 rounded-lg border border-blue-200">
+                    <h4 class="font-bold text-blue-800">Exemplo Prático: Suprimento de Vontade</h4>
+                    <p class="text-blue-900">Se um dos pais nega a autorização sem motivo justo, o(a) nubente pode recorrer ao juiz para que ele supra essa autorização. Os pais podem revogar a autorização a qualquer momento antes da celebração.</p>
+                </div>
+            </div>
+            
+            <!-- Subseção 3.2: Impedimentos -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-3 border-l-4 border-red-500 pl-3">3.2. Os Impedimentos Matrimoniais</h3>
+                <p class="mb-4 text-gray-600">Circunstâncias que impedem o casamento, tornando-o <strong>nulo</strong> se celebrado. Estão listadas de forma taxativa no art. 1.521 do Código Civil.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr>
+                                <th class="p-4 table-header-impedimento rounded-tl-lg">Impedimento (Art. 1.521, CC)</th>
+                                <th class="p-4 table-header-impedimento">Quem não pode casar?</th>
+                                <th class="p-4 table-header-impedimento rounded-tr-lg">Exemplo prático e observações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b bg-red-50"><td class="p-4">I - Parentesco em linha reta</td><td class="p-4">Ascendentes com descendentes.</td><td class="p-4">O impedimento é infinito e visa evitar o incesto.</td></tr>
+                            <tr class="border-b"><td class="p-4">II - Afinidade em linha reta</td><td class="p-4">Sogro(a) com genro/nora.</td><td class="p-4">O vínculo não se extingue. A "sogra é para sempre".</td></tr>
+                            <tr class="border-b bg-red-50"><td class="p-4">IV - Colateral até 3º grau</td><td class="p-4">Irmãos e tios com sobrinhos.</td><td class="p-4">Casamento entre primos (4º grau) é permitido.</td></tr>
+                            <tr class="border-b"><td class="p-4">VI - Pessoas casadas</td><td class="p-4">Quem já é casado não pode casar.</td><td class="p-4"><strong>Exceção:</strong> Pessoa casada, mas separada de fato, pode constituir união estável.</td></tr>
+                            <tr class="bg-red-50"><td class="p-4 rounded-bl-lg">VII - Homicídio contra consorte</td><td class="p-4 rounded-br-lg" colspan="2">O cônjuge sobrevivente com o condenado por homicídio doloso contra seu falecido cônjuge.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Subseção 3.3: Causas Suspensivas -->
+            <div>
+                 <h3 class="text-2xl font-semibold text-gray-800 mb-3 border-l-4 border-orange-500 pl-3">3.3. As Causas Suspensivas</h3>
+                 <p class="mb-4 text-gray-600">Não invalidam o casamento, mas impõem uma sanção patrimonial: o casamento será, <strong>obrigatoriamente, sob o regime da separação de bens</strong> (art. 1.641, I, CC).</p>
+                 <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                         <thead>
+                            <tr>
+                                <th class="p-4 table-header-suspensiva rounded-tl-lg">Causa (Art. 1.523, CC)</th>
+                                <th class="p-4 table-header-suspensiva">Quem não deve casar (sem separação obrigatória)</th>
+                                <th class="p-4 table-header-suspensiva rounded-tr-lg">Objetivo e como afastar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b bg-orange-50"><td class="p-4">I - Viúvo(a) com filho</td><td class="p-4">Enquanto não fizer o inventário e a partilha.</td><td class="p-4">Proteger o patrimônio dos filhos.</td></tr>
+                            <tr class="border-b"><td class="p-4">II - Viúva ou mulher cujo casamento foi invalidado</td><td class="p-4">Até 10 meses após o fim da união.</td><td class="p-4">Evitar a confusão sobre a paternidade.</td></tr>
+                            <tr class="border-b bg-orange-50"><td class="p-4">III - O divorciado</td><td class="p-4">Enquanto não houver partilha dos bens.</td><td class="p-4">Evitar confusão patrimonial.</td></tr>
+                            <tr class=""><td class="p-4 rounded-bl-lg">IV - Tutor ou curador</td><td class="p-4">Com a pessoa tutelada/curatelada.</td><td class="p-4 rounded-br-lg">Proteger o patrimônio do tutelado/curatelado.</td></tr>
+                        </tbody>
+                    </table>
+                 </div>
+            </div>
+        </section>
+
+        <!-- Seção 4: A Letra da Lei -->
+        <section id="lei" class="section-card">
+            <h2 class="text-3xl font-bold text-blue-800 mb-4">4. A Letra da Lei (Visão do Concurseiro)</h2>
+            <p class="mb-6 text-lg text-gray-600">Análise estratégica dos artigos mais cobrados em provas. Clique para expandir e veja os pontos-chave, prazos e "pegadinhas" de concurso.</p>
+            <div class="space-y-2" id="accordion-container">
+                <!-- Accordion Item -->
+                <div class="border rounded-lg">
+                    <button class="accordion-header w-full text-left p-4 bg-gray-100 hover:bg-gray-200 font-semibold flex justify-between items-center">
+                        Constituição Federal de 1988
+                        <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-4 bg-gray-50 text-base">
+                            <p class="mb-2"><b>Art. 226.</b> A família, base da sociedade, tem especial proteção do Estado.</p>
+                            <p class="mb-2"><b>§ 1º</b> O casamento é civil e <span class="highlight">gratuita a celebração</span>.</p>
+                             <div class="concurseiro-note">As bancas adoram perguntar sobre a gratuidade. A celebração é sempre gratuita. Já a habilitação, registro e 1ª certidão são isentas para os declaradamente pobres (Art. 1.512, p. único, CC). Não confunda!</div>
+                            <p class="mb-2"><b>§ 2º</b> O casamento religioso tem efeito civil, nos termos da lei.</p>
+                            <p class="mb-2"><b>§ 3º</b> Para efeito da proteção do Estado, é reconhecida a união estável entre o homem e a mulher como entidade familiar, devendo a lei facilitar sua conversão em casamento.</p>
+                            <div class="concurseiro-note"><strong>Pegadinha Clássica!</strong> A literalidade fala "homem e a mulher", mas o STF (ADI 4.277 e ADPF 132) já estendeu esse reconhecimento às <span class="highlight">uniões homoafetivas</span>. As bancas cobram a interpretação do Supremo!</div>
+                            <p class="mb-2"><b>§ 4º</b> Entende-se, também, como entidade familiar a comunidade formada por <span class="highlight">qualquer dos pais e seus descendentes</span> (família monoparental).</p>
+                            <p class="mb-2"><b>§ 5º</b> Os direitos e deveres referentes à sociedade conjugal são exercidos <span class="highlight">igualmente pelo homem e pela mulher</span> (Princípio da Igualdade).</p>
+                            <p class="mb-2"><b>§ 6º</b> O casamento civil pode ser dissolvido pelo <span class="highlight">divórcio</span>.</p>
+                             <div class="concurseiro-note">Lembre-se da EC 66/2010! Acabou a necessidade de separação prévia (judicial ou de fato). O divórcio tornou-se um <span class="highlight">direito potestativo</span> e pode ser concedido de forma direta.</div>
+                             <p class="mb-2"><b>§ 7º</b> Fundado nos princípios da dignidade da pessoa humana e da paternidade responsável, o planejamento familiar é livre decisão do casal, competindo ao Estado propiciar recursos educacionais e científicos para o exercício desse direito, vedada qualquer forma coercitiva por parte de instituições oficiais ou privadas.</p>
+                             <p class="mb-2"><b>§ 8º</b> O Estado assegurará a assistência à família na pessoa de cada um dos que a integram, criando mecanismos para coibir a violência no âmbito de suas relações.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Accordion Item -->
+                <div class="border rounded-lg">
+                    <button class="accordion-header w-full text-left p-4 bg-gray-100 hover:bg-gray-200 font-semibold flex justify-between items-center">
+                        Código Civil - Capacidade para o Casamento
+                        <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-4 bg-gray-50 text-base">
+                            <p class="mb-2"><b>Art. 1.517.</b> O homem e a mulher com <span class="highlight">dezesseis anos</span> podem casar, exigindo-se <span class="highlight">autorização de ambos os pais</span>, ou de seus representantes legais, enquanto não atingida a maioridade civil.</p>
+                            <p class="mb-2"><b>Parágrafo único.</b> Se houver divergência entre os pais, aplica-se o disposto no parágrafo único do art. 1.631.</p>
+                            <p class="mb-2"><b>Art. 1.518.</b> Até a celebração do casamento podem os pais ou tutores <span class="highlight">revogar a autorização</span>.</p>
+                            <p class="mb-2"><b>Art. 1.519.</b> A denegação do consentimento, quando <span class="highlight">injusta</span>, pode ser <span class="highlight">suprida pelo juiz</span>.</p>
+                            <p class="mb-2"><b>Art. 1.520.</b> <span class="highlight">Não será permitido, em qualquer caso</span>, o casamento de quem não atingiu a idade núbil, observado o disposto no art. 1.517 deste Código.</p>
+                            <div class="concurseiro-note"><strong>ATUALIZAÇÃO CRUCIAL!</strong> A Lei 13.811/2019 revogou as exceções que permitiam o casamento de menores de 16. Hoje, a proibição é <span class="highlight">ABSOLUTA</span>. Se a questão apresentar um caso de gravidez para justificar o casamento de alguém com 15 anos, a alternativa correta é que <span class="highlight">NÃO É PERMITIDO</span>.</div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Accordion Item -->
+                <div class="border rounded-lg">
+                    <button class="accordion-header w-full text-left p-4 bg-gray-100 hover:bg-gray-200 font-semibold flex justify-between items-center">
+                        Código Civil - Impedimentos (Art. 1.521)
+                        <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                         <div class="p-4 bg-gray-50 text-base">
+                             <div class="concurseiro-note">Memorize: A violação de um impedimento gera a <span class="highlight">NULIDADE</span> do casamento. O rol é <span class="highlight">taxativo (numerus clausus)</span>.</div>
+                            <p class="mb-2"><b>Art. 1.521.</b> Não podem casar:</p>
+                            <p class="mb-2">I - os <span class="highlight">ascendentes com os descendentes</span>, seja o parentesco natural ou civil;</p>
+                            <p class="mb-2">II - os <span class="highlight">afins em linha reta</span>;</p>
+                            <div class="concurseiro-note">O parentesco por afinidade em linha reta não se extingue com a dissolução do casamento ou da união estável. A "sogra é para sempre"!</div>
+                            <p class="mb-2">III - o adotante com quem foi cônjuge do adotado e o adotado com quem o foi do adotante;</p>
+                            <p class="mb-2">IV - os irmãos, unilaterais ou bilaterais, e demais colaterais, <span class="highlight">até o terceiro grau inclusive</span>;</p>
+                            <div class="concurseiro-note">Isso inclui tios e sobrinhos (3º grau). Já os primos (4º grau) podem se casar.</div>
+                            <p class="mb-2">V - o adotado com o filho do adotante;</p>
+                            <p class="mb-2">VI - as <span class="highlight">pessoas casadas</span>;</p>
+                            <div class="concurseiro-note"><strong>A GRANDE PEGADINHA!</strong> Este é o único impedimento que <span class="highlight">NÃO se aplica à união estável</span>. Uma pessoa casada, mas <span class="highlight">separada de fato</span>, pode constituir união estável. Isso cai muito!</div>
+                            <p class="mb-2">VII - o cônjuge sobrevivente com o <span class="highlight">condenado por homicídio</span> ou tentativa de homicídio contra o seu consorte.</p>
+                            <p class="mt-4"><b>Art. 1.522.</b> Os impedimentos podem ser opostos, até o momento da celebração do casamento, por <span class="highlight">qualquer pessoa capaz</span>.</p>
+                            <p class="mb-2"><b>Parágrafo único.</b> Se o juiz, ou o oficial de registro, tiver conhecimento da existência de algum impedimento, será obrigado a declará-lo.</p>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Accordion Item -->
+                <div class="border rounded-lg">
+                    <button class="accordion-header w-full text-left p-4 bg-gray-100 hover:bg-gray-200 font-semibold flex justify-between items-center">
+                        Código Civil - Causas Suspensivas (Art. 1.523)
+                        <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-4 bg-gray-50 text-base">
+                             <div class="concurseiro-note">Diferente dos impedimentos, a violação aqui <span class="highlight">NÃO anula o casamento</span>. A sanção é patrimonial: impõe-se o <span class="highlight">regime da separação obrigatória de bens</span> (art. 1.641, I, CC).</div>
+                            <p class="mb-2"><b>Art. 1.523.</b> Não devem casar:</p>
+                            <p class="mb-2">I - o viúvo ou a viúva que tiver filho do cônjuge falecido, <span class="highlight">enquanto não fizer inventário</span> dos bens do casal e der partilha aos herdeiros;</p>
+                            <p class="mb-2">II - a viúva, ou a mulher cujo casamento se desfez por ser nulo ou ter sido anulado, <span class="highlight">até dez meses</span> depois do começo da viuvez, ou da dissolução da sociedade conjugal;</p>
+                            <div class="concurseiro-note"><strong>PRAZO!</strong> Bancas adoram prazos. O objetivo aqui é evitar a confusão sobre a paternidade (<i>turbatio sanguinis</i>).</div>
+                            <p class="mb-2">III - o divorciado, <span class="highlight">enquanto não houver sido homologada</span> ou decidida a partilha dos bens do casal;</p>
+                            <p class="mb-2">IV - o tutor ou o curador e os seus descendentes, ascendentes, irmãos, cunhados ou sobrinhos, com a pessoa tutelada ou curatelada, <span class="highlight">enquanto não cessar a tutela ou curatela, e não estiverem saldadas as respectivas contas</span>.</p>
+                            <p class="mb-2"><b>Parágrafo único.</b> É permitido aos nubentes solicitar ao juiz que não lhes sejam aplicadas as causas suspensivas previstas nos incisos I, III e IV deste artigo, provando-se a inexistência de prejuízo, respectivamente, para o herdeiro, para o ex-cônjuge e para a pessoa tutelada ou curatelada; no caso do inciso II, a nubente deverá provar nascimento de filho, ou inexistência de gravidez, na fluência do prazo.</p>
+                            <p class="mt-4"><b>Art. 1.524.</b> As causas suspensivas da celebração do casamento podem ser arguidas <span class="highlight">pelos parentes em linha reta</span> de um dos nubentes, sejam consanguíneos ou afins, e pelos <span class="highlight">colaterais em segundo grau</span>, sejam também consanguíneos ou afins.</p>
+                             <div class="concurseiro-note">Note a diferença na legitimidade! Nos impedimentos (Art. 1.522), <span class="highlight">qualquer pessoa capaz</span> pode alegar. Aqui (Art. 1.524), a legitimidade é <span class="highlight">restrita</span> aos parentes próximos. É uma comparação clássica de prova.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-4 bg-gray-800 text-white mt-8">
+        <p>Este é um material de estudo interativo. Consulte sempre a legislação atualizada.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const accordionContainer = document.getElementById('accordion-container');
+
+            accordionContainer.addEventListener('click', function(event) {
+                const header = event.target.closest('.accordion-header');
+                if (!header) return;
+
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('svg');
+
+                // Fechar outros acordeões abertos
+                const allContents = accordionContainer.querySelectorAll('.accordion-content');
+                const allIcons = accordionContainer.querySelectorAll('.accordion-header svg');
+
+                allContents.forEach((item, index) => {
+                    if (item !== content) {
+                        item.style.maxHeight = null;
+                        allIcons[index].style.transform = 'rotate(0deg)';
+                    }
+                });
+
+                // Abrir/fechar o acordeão clicado
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
